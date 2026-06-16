@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Pinta - Joyería Fina</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #fcf9f5;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #111111;
+            color: #d4af37;
+            text-align: center;
+            padding: 2em 0;
+        }
+
+        nav {
+            background-color: #222222;
+            text-align: center;
+            padding: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1em;
+            font-weight: bold;
+            margin: 0 15px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #ffffff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .grid {
+            display: flex;
+            gap: 20px;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .card {
+            border: 1px solid #eee;
+            padding: 15px;
+            text-align: center;
+            width: 260px;
+            background: #fafafa;
+            border-radius: 4px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .map-container {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        iframe {
+            border: none;
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        label {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #111;
+        }
+
+        input, textarea, select {
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+
+        button.btn-submit {
+            margin-top: 25px;
+            padding: 12px;
+            background-color: #111111;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+
+        button.btn-submit:hover {
+            background-color: #d4af37;
+            color: #111111;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #111111;
+            color: #ffffff;
+            margin-top: 50px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>✨ ALTA PINTA ✨</h1>
+    <p>Reflejando tu elegancia y estilo único</p>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="openPage('inicio', this)">Inicio</button>
+    <button class="nav-btn" onclick="openPage('coleccion', this)">Colección</button>
+    <button class="nav-btn" onclick="openPage('contacto', this)">Contacto</button>
+</nav>
+
+<div class="container">
+
+    <div id="inicio" class="page active">
+        <h2>Bienvenidos a Nuestra Casa de Joyería</h2>
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80" class="hero-img">
+        <p>En <strong>Alta Pinta</strong>, nos dedicamos a diseñar y crear piezas exclusivas.</p>
+    </div>
+
+    <div id="coleccion" class="page">
+        <h2>Nuestras Piezas Exclusivas</h2>
+
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80">
+                <h3>Anillos de Oro</h3>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80">
+                <h3>Collares Finos</h3>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <h3>Visita Nuestra Tienda Física</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15061.272372728495!2d-99.17226875!3d19.3493489"></iframe>
+        </div>
+    </div>
+
+    <div id="contacto" class="page">
+        <h2>Ponte en Contacto</h2>
+
+        <form onsubmit="alert('Mensaje enviado'); return false;">
+            <label>Nombre</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Mensaje</label>
+            <textarea required></textarea>
+
+            <button class="btn-submit">Enviar</button>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Alta Pinta Joyería. Todos los derechos reservados.</p>
+
+    <div style="margin-top:10px; font-size:0.85em; line-height:1.6;">
+        <strong>Equipo:</strong><br>
+        Cruz García Melba Julieta<br>
+        Martínez Lumbreras Dana Camila<br>
+        Ramírez Velázquez Valeria<br>
+        Pineda Hoyos Melanie<br>
+        Ortega Dolores Linda Gisela
+    </div>
+</footer>
+
+<script>
+function openPage(pageId, element) {
+    let pages = document.getElementsByClassName("page");
+    for (let i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active");
+    }
+
+    let buttons = document.getElementsByClassName("nav-btn");
+    for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+    }
+
+    document.getElementById(pageId).classList.add("active");
+    element.classList.add("active");
+}
+</script>
+
+</body>
+</html>
